@@ -1,11 +1,19 @@
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { Video } from "lucide-react";
-import { SiGoogle } from "react-icons/si";
+import { Video, LogOut } from "lucide-react";
+import { useAuth } from "@/hooks/use-auth";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 
 export function Header() {
-  const handleSignIn = () => {
-    console.log("Sign in with Google clicked");
+  const { user, signOut } = useAuth();
+
+  const getInitials = (name: string) => {
+    return name
+      .split(" ")
+      .map((n) => n[0])
+      .join("")
+      .toUpperCase()
+      .slice(0, 2);
   };
 
   return (
@@ -20,13 +28,26 @@ export function Header() {
 
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <Button
-            onClick={handleSignIn}
-            data-testid="button-sign-in"
-          >
-            <SiGoogle className="w-4 h-4 mr-2" />
-            Sign In
-          </Button>
+          {user && (
+            <>
+              <div className="flex items-center gap-2 px-3 py-1.5 rounded-md bg-card border">
+                <Avatar className="w-6 h-6">
+                  <AvatarFallback className="text-xs">
+                    {getInitials(user.displayName)}
+                  </AvatarFallback>
+                </Avatar>
+                <span className="text-sm font-medium">{user.displayName}</span>
+              </div>
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={signOut}
+                data-testid="button-sign-out"
+              >
+                <LogOut className="w-4 h-4" />
+              </Button>
+            </>
+          )}
         </div>
       </div>
     </header>

@@ -3,21 +3,27 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { BookOpen, Coffee, Zap, Users, User, UserCheck } from "lucide-react";
+import { useLocation } from "wouter";
+import type { Preference } from "@shared/schema";
 
 const subjects = ["Mathematics", "Physics", "Chemistry", "Biology", "Computer Science", "English"];
 
 export function PreferenceSelector() {
+  const [, setLocation] = useLocation();
   const [selectedSubject, setSelectedSubject] = useState<string>("");
   const [mood, setMood] = useState<"focus" | "chill" | "">("");
   const [partnerType, setPartnerType] = useState<"boy" | "girl" | "both" | "">("");
 
   const handleStartConnecting = () => {
     if (selectedSubject && mood && partnerType) {
-      console.log("Starting connection with preferences:", {
+      const preferences: Preference = {
         subject: selectedSubject,
         mood,
         partnerType,
-      });
+      };
+      
+      // Navigate to session with preferences
+      setLocation(`/session?subject=${selectedSubject}&mood=${mood}&partner=${partnerType}`);
     }
   };
 
